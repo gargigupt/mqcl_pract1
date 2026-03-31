@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>mqcl.pract1</title>
+    <style>
+        body { 
+            background-color: #ffffff; 
+            font-family: "Courier New", Courier, monospace; 
+            padding: 40px; 
+            color: #222;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 500px;
+            margin-left: 0; /* Left aligns the whole container */
+        }
+
+        .lab-section {
+            border-left: 3px solid #333;
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+
+        .instrument-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-decoration: underline;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Hide arrows/spinners */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+            width: 150px; /* Smaller, fixed width for typing */
+            padding: 5px;
+            border: 1px solid #000;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .error-label { color: #d00; }
+        .error-input { border: 1px solid #d00 !important; }
+
+        .result-display {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            display: inline-block; /* Keeps the box tight to the content */
+            min-width: 200px;
+        }
+
+        .res-text { 
+            font-size: 1.8rem; 
+            font-weight: bold; 
+        }
+
+        .formula {
+            font-size: 0.75rem;
+            margin-top: 10px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="lab-section">
+        <div class="instrument-title">1. Vernier Calliper</div>
+        
+        <div class="input-group">
+            <label>Main Scale Reading (cm):</label>
+            <input type="number" id="v1" placeholder="0.0" oninput="vCalc()">
+        </div>
+        
+        <div class="input-group">
+            <label>Vernier Scale Division (n):</label>
+            <input type="number" id="v2" placeholder="0" oninput="vCalc()">
+        </div>
+        
+        <div class="input-group">
+            <label>Least Count:</label>
+            <input type="number" id="vlc" value="0.01" oninput="vCalc()">
+        </div>
+
+        <div class="input-group">
+            <label class="error-label">Zero Error (±):</label>
+            <input type="number" id="vze" value="0" class="error-input" oninput="vCalc()">
+        </div>
+
+        <div class="result-display">
+            <label>Total Value (cm):</label>
+            <div id="vres" class="res-text">0.00</div>
+            <div class="formula">Observed = MSR + (n * LC) - ZE</div>
+        </div>
+    </div>
+
+    <div class="lab-section">
+        <div class="instrument-title">2. Micrometer</div>
+        
+        <div class="input-group">
+            <label>Pitch Scale Reading (mm):</label>
+            <input type="number" id="m1" placeholder="0.0" oninput="mCalc()">
+        </div>
+        
+        <div class="input-group">
+            <label>Circular Scale Division (n):</label>
+            <input type="number" id="m2" placeholder="0" oninput="mCalc()">
+        </div>
+        
+        <div class="input-group">
+            <label>Least Count:</label>
+            <input type="number" id="mlc" value="0.01" oninput="mCalc()">
+        </div>
+
+        <div class="input-group">
+            <label class="error-label">Zero Error (±):</label>
+            <input type="number" id="mze" value="0" class="error-input" oninput="mCalc()">
+        </div>
+
+        <div class="result-display">
+            <label>Total Value (mm):</label>
+            <div id="mres" class="res-text">0.000</div>
+            <div class="formula">Observed = PSR + (n * LC) - ZE</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function vCalc() {
+        let m = parseFloat(document.getElementById('v1').value) || 0;
+        let n = parseFloat(document.getElementById('v2').value) || 0;
+        let l = parseFloat(document.getElementById('vlc').value) || 0;
+        let z = parseFloat(document.getElementById('vze').value) || 0;
+        document.getElementById('vres').innerText = (m + (n * l) - z).toFixed(2);
+    }
+
+    function mCalc() {
+        let p = parseFloat(document.getElementById('m1').value) || 0;
+        let n = parseFloat(document.getElementById('m2').value) || 0;
+        let l = parseFloat(document.getElementById('mlc').value) || 0;
+        let z = parseFloat(document.getElementById('mze').value) || 0;
+        document.getElementById('mres').innerText = (p + (n * l) - z).toFixed(3);
+    }
+</script>
+
+</body>
+</html>
